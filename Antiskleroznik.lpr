@@ -1,6 +1,7 @@
 program Antiskleroznik;
 
 {$mode objfpc}{$H+}
+{$codepage utf8}
 
 uses
   {$IFDEF UNIX}{$IFDEF UseCThreads}

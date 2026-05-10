@@ -1,11 +1,12 @@
 unit uMain;
 
 {$mode objfpc}{$H+}
+{$codepage utf8}
 
 interface
 
 uses
-  Classes, SysUtils, LazUTF8, Forms, Controls, Graphics, Dialogs, StdCtrls, ComCtrls, ExtCtrls,
+  Classes, SysUtils, LazUTF8, LazUTF8Classes, Forms, Controls, Graphics, Dialogs, StdCtrls, ComCtrls, ExtCtrls,
   uContent;
 
 type
@@ -152,7 +153,7 @@ end;
 procedure TMainForm.LoadContent;
 var
   fn: string;
-  sl: TStringList;
+  sl: TStringListUTF8;
 begin
   // "Fast run" mode: embedded content is the default.
   // If someone still ships assets/content.txt, we prefer the file (easy updates without rebuild).
