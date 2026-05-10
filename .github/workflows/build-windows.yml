@@ -20,9 +20,13 @@ jobs:
       - name: Build (lazbuild)
         shell: pwsh
         run: |
-          lazbuild "Antiskleroznik.lpi"
+          $lazarusDir = Join-Path $env:RUNNER_TEMP "installers\lazarus"
+          $pcp = Join-Path $env:RUNNER_TEMP "lazarus-pcp"
+          New-Item -ItemType Directory -Force -Path $pcp | Out-Null
+
+          lazbuild --lazarusdir="$lazarusDir" --pcp="$pcp" "Antiskleroznik.lpi"
           if (!(Test-Path ".\\Antiskleroznik.exe")) {
-            throw "Build succeeded but Antiskleroznik.exe not found in repo root."
+            throw "Build failed: Antiskleroznik.exe not found in repo root."
           }
 
       - name: Prepare dist folder
