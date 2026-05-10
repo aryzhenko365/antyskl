@@ -6,7 +6,7 @@ unit uMain;
 interface
 
 uses
-  Classes, SysUtils, LazUTF8, LazUTF8Classes, Forms, Controls, Graphics, Dialogs, StdCtrls, ComCtrls, ExtCtrls,
+  Classes, SysUtils, LazUTF8, Forms, Controls, Graphics, Dialogs, StdCtrls, ComCtrls, ExtCtrls,
   uContent;
 
 type
@@ -153,19 +153,23 @@ end;
 procedure TMainForm.LoadContent;
 var
   fn: string;
-  sl: TStringListUTF8;
+  fs: TFileStream;
+  raw: RawByteString;
 begin
   // "Fast run" mode: embedded content is the default.
   // If someone still ships assets/content.txt, we prefer the file (easy updates without rebuild).
   fn := AssetsPath('content.txt');
   if FileExists(fn) then
   begin
-    sl := TStringList.Create;
+    fs := TFileStream.Create(fn, fmOpenRead or fmShareDenyNone);
     try
-      sl.LoadFromFile(fn);
-      FAllText := NormalizeLineEndings(StripBOM(sl.Text));
+      SetLength(raw, fs.Size);
+      if Length(raw) > 0 then
+        fs.ReadBuffer(Pointer(raw)^, Length(raw));
+      // Treat external content.txt as UTF-8 bytes regardless of host ANSI code page.
+      FAllText := NormalizeLineEndings(StripBOM(string(UTF8String(raw))));
     finally
-      sl.Free;
+      fs.Free;
     end;
   end
   else
