@@ -1,0 +1,49 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main", "master"]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Lazarus
+        uses: gcarreno/setup-lazarus@v3.4.1
+        with:
+          lazarus-version: "stable"
+
+      - name: Build (lazbuild)
+        shell: pwsh
+        run: |
+          lazbuild "Antiskleroznik.lpi"
+          if (!(Test-Path ".\\Antiskleroznik.exe")) {
+            throw "Build succeeded but Antiskleroznik.exe not found in repo root."
+          }
+
+      - name: Prepare dist folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path ".\\dist\\Windows" | Out-Null
+          Copy-Item -Force ".\\Antiskleroznik.exe" ".\\dist\\Windows\\Antiskleroznik.exe"
+
+      - name: Create zip for flash drive
+        shell: pwsh
+        run: |
+          $zip = "Antiskleroznik-Windows.zip"
+          if (Test-Path $zip) { Remove-Item -Force $zip }
+          Compress-Archive -Path ".\\dist\\Windows\\*" -DestinationPath $zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Antiskleroznik-Windows
+          path: |
+            Antiskleroznik-Windows.zip
+            dist/Windows/README.txt
+            dist/Windows/START_HERE.txt
+

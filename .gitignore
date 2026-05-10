@@ -1,0 +1,22 @@
+.DS_Store
+*.compiled
+*.ppu
+*.o
+*.or
+*.res
+*.rst
+*.lps
+*.dcu
+*.bak
+*.tmp
+
+# Lazarus build output
+/Antiskleroznik
+/Antiskleroznik.exe
+/Antiskleroznik.app/
+
+# Optional dist outputs (exe/app/zip downloaded from CI)
+/dist/macOS/Antiskleroznik.app/
+/dist/Windows/Antiskleroznik.exe
+/Antiskleroznik-Windows.zip
+

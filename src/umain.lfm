@@ -1,0 +1,108 @@
+object MainForm: TMainForm
+  Left = 250
+  Height = 720
+  Top = 150
+  Width = 1100
+  Caption = 'Антисклерозник (Pascal) — офлайн довідник'
+  ClientHeight = 720
+  ClientWidth = 1100
+  OnCreate = FormCreate
+  LCLVersion = '2.2.6.0'
+  object PanelLeft: TPanel
+    Left = 0
+    Height = 720
+    Top = 0
+    Width = 340
+    Align = alLeft
+    BevelOuter = bvNone
+    Caption = ''
+    TabOrder = 0
+    object LabelSearch: TLabel
+      Left = 12
+      Height = 18
+      Top = 12
+      Width = 62
+      Caption = 'Пошук:'
+      ParentFont = True
+    end
+    object EditSearch: TEdit
+      Left = 12
+      Height = 28
+      Top = 34
+      Width = 240
+      TabOrder = 0
+      OnKeyDown = EditSearchKeyDown
+    end
+    object BtnSearch: TButton
+      Left = 258
+      Height = 28
+      Top = 34
+      Width = 70
+      Caption = 'Знайти'
+      TabOrder = 1
+      OnClick = BtnSearchClick
+    end
+    object TreeSections: TTreeView
+      Left = 12
+      Height = 290
+      Top = 72
+      Width = 316
+      Align = alNone
+      Anchors = [akTop, akLeft, akRight]
+      Indent = 19
+      ReadOnly = True
+      TabOrder = 2
+      OnSelectionChanged = TreeSectionsSelectionChanged
+    end
+    object Splitter2: TSplitter
+      Left = 0
+      Height = 8
+      Top = 370
+      Width = 340
+      Align = alBottom
+    end
+    object ListResults: TListBox
+      Left = 12
+      Height = 330
+      Top = 380
+      Width = 316
+      Align = alBottom
+      Anchors = [akLeft, akRight, akBottom]
+      ItemHeight = 0
+      TabOrder = 3
+      OnClick = ListResultsClick
+    end
+  end
+  object Splitter1: TSplitter
+    Left = 340
+    Height = 720
+    Top = 0
+    Width = 8
+    Align = alLeft
+  end
+  object PanelRight: TPanel
+    Left = 348
+    Height = 720
+    Top = 0
+    Width = 752
+    Align = alClient
+    BevelOuter = bvNone
+    Caption = ''
+    TabOrder = 1
+    object MemoContent: TMemo
+      Left = 0
+      Height = 720
+      Top = 0
+      Width = 752
+      Align = alClient
+      Font.Name = 'Menlo'
+      Font.Height = -14
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = True
+    end
+  end
+end
+
