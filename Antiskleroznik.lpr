@@ -10,8 +10,6 @@ uses
   Forms,
   uMain;
 
-{$R *.res}
-
 begin
   RequireDerivedFormResource := True;
   Application.Scaled := True;
