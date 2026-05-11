@@ -22,7 +22,7 @@ object MainForm: TMainForm
       Height = 18
       Top = 12
       Width = 62
-      Caption = 'Пошук:'
+      Caption = 'Пошук1:'
       ParentFont = True
     end
     object EditSearch: TEdit
